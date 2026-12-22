@@ -1,147 +1,212 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #F2EFE8;
-  --color-surface: #FAF8F3;
-  --color-card: #FFFFFF;
-  --color-raised: #E6E1D5;
-  --color-sunken: #DAD3C4;
-  --color-rule: #C4BEB0;
-  --color-rule-strong: #9E9788;
-  --color-border-control: #616B7A;
+  --color-purple: #2E1D67;
+  --color-purple-deep: #22144F;
+  --color-yellow: #FBBA00;
+  --color-pink-display: #EB5893;
+  --color-pink: #D63376;
+  --color-green-display: #00A552;
+  --color-green: #008743;
+  --color-tg: #0E76B2;
+  --color-orange: #F66900;
+  --color-paper: #FFFDF8;
+  --color-cream: #F5EAE0;
+  --color-white: #FFFFFF;
 
-  --color-ink: #0F1B2D;
-  --color-ink-secondary: #334256;
-  --color-ink-muted: #4B5768;
-  --color-inverse: #FAF8F3;
-
-  --color-accent: #1A4B84;
-  --color-accent-hover: #123661;
-  --color-accent-active: #0C2747;
-  --color-accent-soft: #E6EEF6;
-  --color-accent-border: #9BB3CE;
-
-  --color-ink-band: #0F1B2D;
-  --color-ink-band-raised: #1E3250;
-  --color-ink-band-rule: #415A7C;
-  --color-ink-band-muted: #BCC8D8;
-  --color-ink-band-accent: #9CC2F0;
-  --color-ink-band-accent-hover: #BAD6F6;
-
-  --color-yamal-yellow: #FBB900;
-  --color-yamal-pink: #EB5793;
-  --color-yamal-green: #17A553;
-
-  --color-success: #145338;
-  --color-success-bg: #E6F1EC;
-  --color-warning: #724405;
-  --color-warning-bg: #F6ECDC;
-  --color-error: #841B32;
-  --color-error-bg: #F5E6EA;
-
-  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-sans: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Onest", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "SFMono-Regular", monospace;
 
-  --ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-  --radius-none: 0px;
-  --radius-xs: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+:root {
+  --purple: #2E1D67;
+  --purple-deep: #22144F;
+  --yellow: #FBBA00;
+  --pink-display: #EB5893;
+  --pink: #D63376;
+  --green-display: #00A552;
+  --green: #008743;
+  --tg: #0E76B2;
+  --orange: #F66900;
+  --paper: #FFFDF8;
+  --cream: #F5EAE0;
+  --white: #FFFFFF;
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--paper);
+    color: var(--purple);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scroll-padding-top: 76px;
+    scroll-padding-top: 84px;
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
   }
 
-  @media (min-width: 1024px) {
-    html {
-      scroll-padding-top: 88px;
-    }
-  }
-
   body {
     margin: 0;
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--paper);
+    color: var(--purple);
     font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.62;
+    line-height: 1.6;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Ensure every interactive element is clearly focusable */
+  ::selection {
+    background-color: var(--pink);
+    color: var(--white);
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
-  .on-ink-band :focus-visible {
-    outline-color: var(--color-ink-band-accent);
+  .on-dark :focus-visible {
+    outline-color: var(--yellow);
   }
 
-  /* Skip link */
   .skip-link {
     position: fixed;
-    top: -100%;
+    top: -120%;
     left: 16px;
-    z-index: 100;
-    padding: 12px 16px;
-    border-radius: 4px;
-    background-color: var(--color-ink);
-    color: var(--color-inverse);
+    z-index: 120;
+    padding: 12px 18px;
+    border: 2px solid var(--purple);
+    border-radius: 10px;
+    background-color: var(--yellow);
+    color: var(--purple);
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 700;
     text-decoration: none;
-    transition: top 150ms var(--ease-press);
+    box-shadow: 4px 4px 0 var(--purple);
+    transition: top 160ms var(--ease-brand);
   }
 
   .skip-link:focus {
     top: 12px;
   }
 
-  /* Typography helpers */
-  .font-display-serif {
-    font-family: var(--font-display);
-    font-optical-sizing: auto;
-    text-wrap: balance;
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums lining-nums;
   }
 
   .tabular-figures {
     font-variant-numeric: tabular-nums lining-nums;
   }
 
-  /* Header WCAG 1.4.10 reflow safety */
-  .header-cta-inline {
-    display: inline-flex;
+  /* Subtle geometric coordinate grid texture for Purple Hero */
+  .hero-grid-texture {
+    background-image:
+      linear-gradient(rgba(255, 253, 248, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 253, 248, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: linear-gradient(125deg, #000 15%, rgba(0, 0, 0, 0.35) 70%, transparent 100%);
   }
 
-  @media (max-width: 319px) {
-    .header-cta-inline {
+  /* Neo-Brutalist tactile button & card helpers (single unified easing) */
+  .brand-shadow {
+    border: 2px solid var(--purple);
+    box-shadow: 4px 4px 0 var(--purple);
+    transition: transform 200ms var(--ease-brand), box-shadow 200ms var(--ease-brand), background-color 200ms var(--ease-brand);
+  }
+
+  .brand-shadow:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--purple);
+  }
+
+  .brand-shadow:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--purple);
+  }
+
+  .brand-shadow-lg {
+    border: 2px solid var(--purple);
+    box-shadow: 6px 6px 0 var(--purple);
+    transition: transform 220ms var(--ease-brand), box-shadow 220ms var(--ease-brand);
+  }
+
+  .brand-shadow-lg:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--purple);
+  }
+
+  .brand-shadow-static {
+    border: 2px solid var(--purple);
+    box-shadow: 6px 6px 0 var(--purple);
+  }
+
+  .brand-shadow-on-dark {
+    border: 2px solid var(--purple-deep);
+    box-shadow: 4px 4px 0 var(--purple-deep);
+    transition: transform 200ms var(--ease-brand), box-shadow 200ms var(--ease-brand), background-color 200ms var(--ease-brand);
+  }
+
+  .brand-shadow-on-dark:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--purple-deep);
+  }
+
+  .brand-shadow-on-dark:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--purple-deep);
+  }
+
+  /* Seamless CSS marquee inside yellow countdown band */
+  @keyframes marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 28s linear infinite;
+  }
+
+  /* Safe 3-strip Hero display scale down to 320px */
+  .hero-strip-text {
+    font-size: clamp(28px, 8.8vw, 108px);
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+  }
+
+  @media (max-width: 360px) {
+    .header-logo-img {
+      width: 76px;
+      height: 40px;
+    }
+
+    .header-cta-full {
+      display: none;
+    }
+
+    .header-cta-short {
+      display: inline;
+    }
+  }
+
+  @media (min-width: 361px) {
+    .header-cta-short {
       display: none;
     }
   }
 
-  /* Copyable reminder pre safety (Graft #4) */
-  .reminder-pre {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    max-width: 100%;
-  }
-
-  /* Native details/summary accordion styling */
+  /* Native FAQ accordion */
   details.faq-item > summary {
     list-style: none;
     cursor: pointer;
@@ -152,41 +217,22 @@
   }
 
   details.faq-item .faq-chevron {
-    transition: transform 240ms var(--ease-press);
+    transition: transform 220ms var(--ease-brand);
   }
 
   details.faq-item[open] .faq-chevron {
     transform: rotate(180deg);
   }
 
-  /* Survey bar smooth scaleX progressive enhancement (permanent opacity: 1) */
-  .survey-bar-fill {
-    transform-origin: left center;
-    transition: transform 440ms var(--ease-press);
-  }
-
-  /* Button tactile transition */
-  .press-btn {
-    transition:
-      background-color 150ms var(--ease-press),
-      border-color 150ms var(--ease-press),
-      color 150ms var(--ease-press),
-      transform 150ms var(--ease-press);
-  }
-
-  .press-btn:active {
-    transform: scale(0.985);
-  }
-
-  /* Card subtle hover border */
-  .editorial-card {
-    transition: border-color 150ms var(--ease-press);
-  }
-
-  /* Reduced motion collapses transitions strictly */
+  /* Reduced motion accessibility */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+
+    .marquee-track {
+      animation: none !important;
+      transform: none !important;
     }
 
     *,

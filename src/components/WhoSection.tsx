@@ -1,69 +1,90 @@
-import { ArrowDown, Compass, Lightbulb, MapPin, Users } from 'lucide-react';
 import { WHO_COPY } from '../data/siteContent';
-
-const ICONS = {
-  compass: Compass,
-  mapPin: MapPin,
-  lightbulb: Lightbulb,
-  users: Users,
-} as const;
 
 export function WhoSection() {
   return (
     <section
       id="who"
       aria-labelledby="who-title"
-      className="bg-paper py-12 md:py-20 xl:py-24"
+      className="on-dark bg-pink text-white overflow-hidden"
     >
-      <div className="mx-auto max-w-[1200px] px-4 md:px-6 lg:px-8">
-        <div className="max-w-[68ch]">
-          <p className="tabular-figures font-mono text-[12px] font-medium tracking-[0.02em] text-ink-muted sm:text-[13px]">
-            {WHO_COPY.index} / {WHO_COPY.eyebrow}
-          </p>
-          <h2
-            id="who-title"
-            className="font-display-serif mt-2 text-[28px] font-semibold leading-[1.16] tracking-[-0.015em] text-ink md:text-[32px] xl:text-[36px]"
-          >
-            {WHO_COPY.title}
-          </h2>
-          <p className="mt-4 max-w-[62ch] text-[16px] leading-[1.6] text-ink-secondary">
-            {WHO_COPY.subtitle}
-          </p>
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10 pt-16 sm:pt-24 pb-16 sm:pb-20">
+        <div className="flex items-center gap-3 text-sm font-semibold text-white">
+          <span className="font-mono-tabular inline-flex items-center rounded-md bg-paper px-2.5 py-0.5 text-xs font-semibold text-purple">
+            {WHO_COPY.index}
+          </span>
+          <span className="h-[2px] w-10 bg-white/50" aria-hidden="true" />
+          <span>{WHO_COPY.eyebrow}</span>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 md:mt-10 md:grid-cols-2 md:gap-6 lg:gap-8">
-          {WHO_COPY.cards.map((card) => {
-            const Icon = ICONS[card.icon];
-            return (
-              <article
-                key={card.title}
-                className="editorial-card rounded-[8px] border border-rule bg-card p-5 hover:border-rule-strong md:p-6"
-              >
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-accent-border bg-accent-soft text-accent">
-                  <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                </div>
-                <h3 className="text-[18px] font-semibold leading-[1.3] tracking-[-0.005em] text-ink md:text-[20px]">
-                  {card.title}
-                </h3>
-                <p className="mt-2.5 max-w-[54ch] text-[16px] leading-[1.6] text-ink-secondary">
-                  {card.text}
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-10 lg:gap-16 items-center">
+          <div>
+            <h2
+              id="who-title"
+              className="text-[clamp(34px,5.2vw,66px)] font-extrabold leading-[1.03] tracking-tight text-white"
+            >
+              {WHO_COPY.titleStart}{' '}
+              <span className="inline-block rounded-xl bg-yellow px-3 py-1 text-purple -rotate-[1.5deg] mt-1">
+                {WHO_COPY.titleHighlight}
+              </span>
+            </h2>
+
+            <p className="mt-6 max-w-[46ch] text-[16px] sm:text-[18px] font-medium leading-relaxed text-white">
+              {WHO_COPY.lead}
+            </p>
+
+            <ul className="mt-6 flex flex-wrap gap-2.5 list-none p-0 m-0" aria-label="Темы и интересы">
+              {WHO_COPY.tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="inline-flex items-center rounded-full border-2 border-white/70 bg-white/10 px-4 py-1.5 text-sm font-bold text-white"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Iconic tilted Yellow 14–18 showcase card */}
+          <div className="flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[440px] rotate-[1.6deg] overflow-hidden rounded-3xl border-2 border-purple bg-yellow p-6 sm:p-8 text-purple shadow-[8px_8px_0_#2E1D67]">
+              <p className="relative z-10 text-xs sm:text-sm font-extrabold text-purple">
+                {WHO_COPY.cardTop}
+              </p>
+
+              <div className="relative z-10 my-7 sm:my-10 font-mono-tabular text-[clamp(64px,11vw,116px)] font-semibold leading-[0.9] tracking-tight text-purple">
+                {WHO_COPY.cardRange}
+              </div>
+
+              <div className="relative z-10 max-w-[26ch] pr-10 sm:pr-14">
+                <p className="text-base font-extrabold text-purple">
+                  {WHO_COPY.cardSub}
                 </p>
-              </article>
-            );
-          })}
-        </div>
+                <p className="mt-2 text-[15px] font-semibold leading-relaxed text-purple">
+                  {WHO_COPY.cardText}
+                </p>
+              </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-[8px] border border-rule bg-raised p-5 md:flex-row md:items-center md:p-6">
-          <p className="font-display-serif max-w-[56ch] text-[20px] font-medium leading-[1.3] tracking-[-0.01em] text-ink md:text-[24px]">
-            {WHO_COPY.summary}
-          </p>
-          <a
-            href="#quiz"
-            className="press-btn inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-[4px] bg-accent px-5 py-3 text-[15px] font-medium leading-[1.2] text-inverse hover:bg-accent-hover active:bg-accent-active md:w-auto"
-          >
-            <span>{WHO_COPY.cta}</span>
-            <ArrowDown className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-          </a>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-14 -bottom-16 h-36 w-36 rounded-full border-[12px] border-pink bg-green"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Full-bleed Emerald Quote Band */}
+      <div className="border-y-2 border-purple bg-green text-white">
+        <div className="mx-auto flex max-w-[1320px] flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-2 sm:gap-6 px-4 sm:px-6 lg:px-10 py-5 sm:py-6">
+          <span className="text-sm font-semibold text-white/95">
+            {WHO_COPY.quoteLeft}
+          </span>
+          <strong className="text-[clamp(18px,2.2vw,26px)] font-extrabold tracking-tight text-white">
+            {WHO_COPY.quoteCenter}
+          </strong>
+          <span className="text-sm font-semibold text-white/95">
+            {WHO_COPY.quoteRight}
+          </span>
         </div>
       </div>
     </section>

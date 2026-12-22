@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { CalendarPlus, ExternalLink, Menu, X } from 'lucide-react';
-import { HEADER_NAV } from '../data/siteContent';
+import { ArrowDownRight, ArrowUpRight, Menu, X } from 'lucide-react';
+import { HEADER_COPY, HEADER_NAV } from '../data/siteContent';
 
 interface HeaderProps {
   isExpired: boolean;
@@ -8,63 +8,22 @@ interface HeaderProps {
 
 export function Header({ isExpired }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
-  const wasOpenRef = useRef(false);
-
-  const ctaLabel = isExpired ? 'Перейти к каналам' : 'Сохранить дату';
-  const ctaHref = isExpired ? '#channels' : '#reminder';
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    if (!menuOpen) return;
 
-  useEffect(() => {
-    if (!menuOpen) {
-      if (wasOpenRef.current) {
-        wasOpenRef.current = false;
-        toggleRef.current?.focus();
-      }
-      return;
-    }
-
-    wasOpenRef.current = true;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Focus first focusable element inside the drawer
-    const drawer = drawerRef.current;
-    const focusables = drawer
-      ? Array.from(
-          drawer.querySelectorAll<HTMLElement>(
-            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-          )
-        )
-      : [];
-    focusables[0]?.focus();
+    const firstLink = drawerRef.current?.querySelector<HTMLAnchorElement>('a');
+    firstLink?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        event.preventDefault();
         setMenuOpen(false);
-        return;
-      }
-
-      if (event.key === 'Tab' && focusables.length > 0) {
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
+        toggleRef.current?.focus();
       }
     };
 
@@ -75,83 +34,78 @@ export function Header({ isExpired }: HeaderProps) {
     };
   }, [menuOpen]);
 
+  const closeDrawer = () => {
+    setMenuOpen(false);
+  };
+
+  const ctaHref = isExpired ? '#news' : '#countdown';
+  const ctaFull = isExpired ? HEADER_COPY.ctaExpired : HEADER_COPY.ctaFull;
+  const ctaShort = isExpired ? HEADER_COPY.ctaExpiredShort : HEADER_COPY.ctaShort;
+
   return (
     <>
-      <a href="#main" className="skip-link">
-        Перейти к основному содержимому
+      <a className="skip-link" href="#main">
+        Перейти к основному содержанию
       </a>
 
-      <header
-        className={`sticky top-0 z-40 h-[60px] w-full transition-colors duration-150 lg:h-[72px] ${
-          scrolled
-            ? 'border-b border-rule bg-[rgba(242,239,232,0.94)] backdrop-blur-sm'
-            : 'border-b border-transparent bg-paper'
-        }`}
-      >
-        <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-2 px-3 min-[360px]:px-4 md:px-6 lg:gap-6 lg:px-8">
+      <header className="sticky top-0 z-50 bg-paper/95 backdrop-blur-md border-b-2 border-purple/15">
+        <div className="mx-auto flex h-[72px] md:h-[80px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
           <a
             href="#top"
-            aria-label="Ямальская школа дипломатии — вернуться в начало"
-            className="inline-flex h-[44px] shrink-0 items-center rounded-[4px] bg-ink px-1 py-1 lg:h-[56px] lg:px-2"
+            aria-label={HEADER_COPY.logoAria}
+            className="shrink-0 inline-flex items-center rounded-lg focus-visible:outline-offset-4"
           >
             <img
               src="./assets/logo-yamdiplomacy.png"
-              alt=""
-              width={1164}
-              height={614}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="block h-[36px] w-[68px] object-contain lg:h-[48px] lg:w-[91px]"
+              alt={HEADER_COPY.logoAlt}
+              width={96}
+              height={51}
+              className="header-logo-img h-[46px] w-[88px] sm:h-[51px] sm:w-[96px] object-contain"
             />
           </a>
 
-          <nav aria-label="Главная навигация" className="hidden items-center gap-2 lg:flex">
+          <nav
+            aria-label="Главная навигация"
+            className="hidden md:flex items-center gap-6 lg:gap-8 ml-auto mr-4 lg:mr-6"
+          >
             {HEADER_NAV.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-[4px] px-3 text-[15px] font-medium leading-[1.2] text-ink-secondary transition-colors duration-150 hover:bg-raised hover:text-ink"
+                className="text-[15px] font-semibold text-purple hover:text-pink transition-colors whitespace-nowrap"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <a
               href={ctaHref}
-              className="header-cta-inline press-btn min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-[4px] border border-transparent bg-accent px-2 text-[14px] font-medium leading-[1.2] text-inverse hover:bg-accent-hover active:bg-accent-active min-[360px]:px-3 min-[480px]:px-5 lg:text-[15px]"
+              className="brand-shadow inline-flex items-center gap-1.5 rounded-xl bg-yellow px-3 py-2 sm:px-4 sm:py-2.5 text-[13px] sm:text-[14px] font-bold text-purple whitespace-nowrap"
             >
+              <span className="header-cta-full">{ctaFull}</span>
+              <span className="header-cta-short">{ctaShort}</span>
               {isExpired ? (
-                <ExternalLink
-                  className="hidden h-4 w-4 shrink-0 min-[480px]:inline-block"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
+                <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
               ) : (
-                <CalendarPlus
-                  className="hidden h-4 w-4 shrink-0 min-[480px]:inline-block"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
+                <ArrowDownRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
               )}
-              <span>{ctaLabel}</span>
             </a>
 
             <button
               ref={toggleRef}
               type="button"
-              aria-controls="mobile-nav"
-              aria-expanded={menuOpen}
-              aria-label={menuOpen ? 'Закрыть меню навигации' : 'Открыть меню навигации'}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="press-btn inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[4px] border border-border-control bg-card text-ink hover:bg-raised lg:hidden"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-drawer"
+              aria-label={menuOpen ? HEADER_COPY.menuCloseLabel : HEADER_COPY.menuOpenLabel}
+              className="brand-shadow md:hidden inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full bg-pink text-white"
             >
               {menuOpen ? (
-                <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+                <X className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
               ) : (
-                <Menu className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+                <Menu className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
               )}
             </button>
           </div>
@@ -160,80 +114,57 @@ export function Header({ isExpired }: HeaderProps) {
 
       {menuOpen && (
         <div
-          className="fixed inset-0 z-50 lg:hidden"
+          className="fixed inset-0 z-[60] md:hidden"
           role="dialog"
           aria-modal="true"
-          aria-label="Мобильное меню навигации"
-          id="mobile-nav"
+          aria-label={HEADER_COPY.drawerTitle}
+          id="mobile-drawer"
         >
-          <div
-            className="fixed inset-0 bg-[rgba(15,27,45,0.48)]"
-            onClick={() => setMenuOpen(false)}
-            aria-hidden="true"
+          <button
+            type="button"
+            aria-label={HEADER_COPY.menuCloseLabel}
+            onClick={closeDrawer}
+            className="absolute inset-0 bg-purple/55 backdrop-blur-[2px] cursor-pointer"
           />
-
           <div
             ref={drawerRef}
-            className="fixed right-0 top-0 flex h-full w-full max-w-[320px] flex-col border-l border-rule bg-surface p-5 shadow-[0_8px_24px_rgba(15,27,45,0.14)]"
+            className="relative z-10 flex w-full max-w-[360px] ml-auto h-full flex-col bg-paper border-l-2 border-purple p-6 shadow-[-8px_0_0_rgba(46,29,103,0.18)]"
           >
-            <div className="mb-6 flex items-center justify-between border-b border-rule pb-4">
-              <span className="font-mono text-[13px] font-medium tracking-[0.02em] text-ink-muted">
-                Навигация
-              </span>
+            <div className="flex items-center justify-between pb-5 border-b-2 border-purple/15">
+              <span className="text-sm font-bold text-purple/80">{HEADER_COPY.drawerTitle}</span>
               <button
                 type="button"
-                aria-label="Закрыть меню навигации"
-                onClick={() => setMenuOpen(false)}
-                className="press-btn inline-flex h-[44px] w-[44px] items-center justify-center rounded-[4px] border border-border-control bg-card text-ink hover:bg-raised"
+                onClick={closeDrawer}
+                aria-label={HEADER_COPY.menuCloseLabel}
+                className="brand-shadow inline-flex h-11 w-11 items-center justify-center rounded-full bg-yellow text-purple"
               >
-                <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+                <X className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
               </button>
             </div>
 
-            <a
-              href={ctaHref}
-              onClick={() => setMenuOpen(false)}
-              className="press-btn mb-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[4px] bg-accent px-4 text-[15px] font-medium text-inverse hover:bg-accent-hover"
-            >
-              {isExpired ? (
-                <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-              ) : (
-                <CalendarPlus className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-              )}
-              <span>{ctaLabel}</span>
-            </a>
-
-            <nav aria-label="Разделы страницы" className="flex flex-col gap-1">
+            <nav className="flex flex-col gap-2 py-6" aria-label="Мобильная навигация">
               {HEADER_NAV.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="inline-flex min-h-[48px] items-center rounded-[4px] px-3 text-[16px] font-medium text-ink hover:bg-raised"
+                  onClick={closeDrawer}
+                  className="flex items-center justify-between rounded-xl px-4 py-3.5 text-lg font-bold text-purple hover:bg-cream transition-colors"
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="h-5 w-5 text-pink" strokeWidth={1.75} aria-hidden="true" />
                 </a>
               ))}
-              <a
-                href="#quiz"
-                onClick={() => setMenuOpen(false)}
-                className="inline-flex min-h-[48px] items-center rounded-[4px] px-3 text-[16px] font-medium text-ink hover:bg-raised"
-              >
-                Проверка готовности
-              </a>
-              <a
-                href="#channels"
-                onClick={() => setMenuOpen(false)}
-                className="inline-flex min-h-[48px] items-center rounded-[4px] px-3 text-[16px] font-medium text-ink hover:bg-raised"
-              >
-                Официальные каналы
-              </a>
             </nav>
 
-            <div className="mt-auto border-t border-rule pt-4 text-[13px] leading-[1.5] text-ink-muted">
-              Ямальская школа дипломатии
-              <br />
-              Губкинский · ЯНАО · 2027
+            <div className="mt-auto pt-5 border-t-2 border-purple/15">
+              <a
+                href={ctaHref}
+                onClick={closeDrawer}
+                className="brand-shadow flex w-full items-center justify-center gap-2 rounded-xl bg-yellow px-5 py-3.5 text-[15px] font-bold text-purple"
+              >
+                <span>{ctaFull}</span>
+                <ArrowDownRight className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
