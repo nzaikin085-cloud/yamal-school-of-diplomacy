@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Yamal School of Diplomacy//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:yamal-diplomacy-2027-start@ifcyanao
+DTSTAMP:20261222T120000Z
+SEQUENCE:0
+DTSTART:20270131T190000Z
+DTEND:20270131T200000Z
+SUMMARY:Ямальская школа дипломатии — старт 
+ приёма заявок
+DESCRIPTION:Открывается приём заявок в Ямальс
+ кую школу дипломатии (4 дня очного интен
+ сива в Губкинском для молодёжи ЯНАО 14–18
+  лет).\nВремя старта: 1 февраля 2027 года\, 00:0
+ 0 по времени ЯНАО (UTC+5)\, это 22:00 мск 31 янва
+ ря 2027 года.\nTelegram: https://t.me/diplomacy_gbk\nВКонтак
+ те: https://vk.com/dipclub_gbk\nМеждународный клуб д
+ ружбы: https://vk.com/ifcyanao
+LOCATION:https://t.me/diplomacy_gbk
+URL:https://t.me/diplomacy_gbk
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Напоминание: Ямальская школа дипл
+ оматии — старт приёма заявок
+TRIGGER:-PT6H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
